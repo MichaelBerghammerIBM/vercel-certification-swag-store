@@ -49,6 +49,18 @@ samp {
   }
 }
 
+.app-header-logo {
+  display: flex;
+  align-items: center;
+  block-size: 100%;
+  padding-inline: 1rem;
+
+  img {
+    block-size: 2rem;
+    inline-size: auto;
+  }
+}
+
 .app-body {
   display: flex;
   flex-direction: column;

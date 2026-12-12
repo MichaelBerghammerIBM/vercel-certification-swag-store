@@ -5,11 +5,11 @@ import {
   HeaderGlobalAction,
   HeaderGlobalBar,
   HeaderMenuItem,
-  HeaderName,
   HeaderNavigation,
   SkipToContent,
 } from "@carbon/react";
 import { Search, ShoppingCart } from "@carbon/icons-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
@@ -23,9 +23,15 @@ export function Header({ cartBadge }: { cartBadge: ReactNode }) {
     <CarbonHeader aria-label="Swag Store">
       <SkipToContent href="#main-content" />
       <div className="app-header-inner">
-        <HeaderName as={Link} href="/" prefix="Vercel">
-          Swag Store
-        </HeaderName>
+        <Link href="/" className="app-header-logo" aria-label="Swag Store, home">
+          <Image
+            src="/brand/logo-lockup.svg"
+            alt=""
+            width={248}
+            height={64}
+            priority
+          />
+        </Link>
         <HeaderNavigation aria-label="Main navigation">
           <HeaderMenuItem as={Link} href="/" isCurrentPage={pathname === "/"}>
             Home
