@@ -43,6 +43,7 @@ samp {
   block-size: 100%; // lets nav items fill the full header height
   max-inline-size: 99rem;
   margin-inline: auto;
+  position: relative; // anchors the cart dropdown to the grid width
 
   @media (min-width: 42rem) {
     padding-inline: 1rem; // Grid gutter (2rem) minus HeaderName's own 1rem padding
@@ -86,7 +87,7 @@ samp {
 // to its natural height without a fixed value.
 .cart-panel {
   position: absolute;
-  inset-block-start: var(--header-height);
+  inset-block-start: 100%;
   inset-inline-end: 0;
   inline-size: min(26rem, 100vw);
   display: grid;
@@ -103,6 +104,11 @@ samp {
     opacity 200ms ease,
     transform 280ms cubic-bezier(0.2, 0, 0.38, 0.9),
     visibility 0s linear 280ms; // stay visible until the close animation ends
+
+  // Right edge lines up with the content grid (Grid margin is 2rem, inner padding 1rem).
+  @media (min-width: 42rem) {
+    inset-inline-end: 1rem;
+  }
 
   &[data-open="true"] {
     grid-template-rows: 1fr;
@@ -127,7 +133,7 @@ samp {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-inline-start: 1.5rem;
+  padding: 0.75rem 1.5rem;
   border-block-end: 1px solid var(--cds-border-subtle);
 
   h2 {

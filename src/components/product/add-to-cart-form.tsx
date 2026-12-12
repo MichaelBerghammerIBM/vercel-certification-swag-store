@@ -33,8 +33,16 @@ export function AddToCartForm({ productId, slug, stock, inStock }: Props) {
       action={action}
       className="flex flex-col items-start gap-6"
     >
-      <input type="hidden" name="productId" value={productId} />
-      <input type="hidden" name="slug" value={slug} />
+      <input
+        type="hidden"
+        name="productId"
+        value={productId}
+      />
+      <input
+        type="hidden"
+        name="slug"
+        value={slug}
+      />
       {inStock ? (
         <div className="w-40">
           <QuantitySelector max={stock} />

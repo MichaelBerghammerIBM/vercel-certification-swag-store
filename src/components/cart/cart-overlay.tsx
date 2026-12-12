@@ -1,76 +1,69 @@
-"use client";
+"use client"
 
-import { Close, ShoppingCart } from "@carbon/icons-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Close, ShoppingCart } from "@carbon/icons-react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 
 // Toggle button and slide-in panel. The cart count and contents are server-rendered
 // and passed in as slots, so this client component only owns the open/closed state.
-export function CartOverlay({
-  badge,
-  children,
-}: {
-  badge: ReactNode;
-  children: ReactNode;
-}) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
+export function CartOverlay({ badge, children }: { badge: ReactNode; children: ReactNode }) {
+  const [open, setOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) return
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
+      if (event.key === "Escape") setOpen(false)
+    }
     const onPointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
-    };
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
+    }
 
-    document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown)
+    document.addEventListener("pointerdown", onPointerDown)
     return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown);
-    };
-  }, [open]);
+      document.removeEventListener("keydown", onKeyDown)
+      document.removeEventListener("pointerdown", onPointerDown)
+    }
+  }, [open])
 
   return (
-    <div ref={rootRef} className="cart-overlay">
+    <div
+      ref={rootRef}
+      className="cart-overlay"
+    >
       <button
         type="button"
         className="cds--header__action cart-action"
-        aria-label="Cart"
+        aria-label={open ? "Close cart" : "Cart"}
         aria-expanded={open}
         aria-controls="cart-panel"
         onClick={() => setOpen((value) => !value)}
       >
-        <ShoppingCart size={20} />
-        {badge}
+        {open ? <Close size={20} /> : <ShoppingCart size={20} />}
+        {open ? null : badge}
       </button>
-      <div className="cart-panel" data-open={open} inert={!open}>
+      <div
+        className="cart-panel"
+        data-open={open}
+        inert={!open}
+      >
         <div
           className="cart-panel-inner"
           id="cart-panel"
           role="region"
-          aria-label="Cart"
+          aria-label="Your Cart"
           // Close when a link inside the panel (e.g. a product) is followed.
           onClick={(event) => {
-            if ((event.target as HTMLElement).closest("a")) setOpen(false);
+            if ((event.target as HTMLElement).closest("a")) setOpen(false)
           }}
         >
           <div className="cart-panel-header">
             <h2 className="cds--type-productive-heading-02">Your cart</h2>
-            <button
-              type="button"
-              className="cds--header__action"
-              aria-label="Close cart"
-              onClick={() => setOpen(false)}
-            >
-              <Close size={20} />
-            </button>
           </div>
           {children}
         </div>
       </div>
     </div>
-  );
+  )
 }
