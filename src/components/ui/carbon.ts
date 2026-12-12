@@ -11,6 +11,7 @@ export {
   Search,
   SkeletonPlaceholder,
   SkeletonText,
+  Tag,
   Theme,
   Tile,
 } from "@carbon/react";

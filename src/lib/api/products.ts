@@ -57,3 +57,17 @@ export async function listProductSlugs(): Promise<string[]> {
     .parse(data)
     .map((product) => product.slug);
 }
+
+const stockSchema = z.object({
+  stock: z.number(),
+  inStock: z.boolean(),
+  lowStock: z.boolean(),
+});
+
+export type Stock = z.infer<typeof stockSchema>;
+
+// Real-time on purpose: deliberately not cached, availability must never be stale.
+export async function getStock(slug: string): Promise<Stock> {
+  const data = await apiFetch<unknown>(`/products/${encodeURIComponent(slug)}/stock`);
+  return stockSchema.parse(data);
+}

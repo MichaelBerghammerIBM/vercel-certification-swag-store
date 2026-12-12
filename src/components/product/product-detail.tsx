@@ -1,8 +1,10 @@
 import Image from "next/image"
 import { notFound } from "next/navigation"
+import { Suspense } from "react"
 
 import { Breadcrumb, BreadcrumbItem, Column, Grid, Heading, SkeletonPlaceholder, SkeletonText } from "@/components/ui/carbon"
 import { Button } from "@/components/ui/button"
+import { StockIndicator, StockIndicatorSkeleton } from "@/components/product/stock-indicator"
 import { getProduct } from "@/lib/api/products"
 import { formatPrice } from "@/lib/format"
 
@@ -50,7 +52,12 @@ export async function ProductDetail({ slug }: { slug: string }) {
       >
         <Heading className="cds--type-productive-heading-05">{product.name}</Heading>
         <p className="cds--type-productive-heading-04 mt-4">{formatPrice(product.price, product.currency)}</p>
-        <p className="cds--type-body-02 mt-6 mb-8 max-w-xl">{product.description}</p>
+        <p className="cds--type-body-02 mt-6 max-w-xl">{product.description}</p>
+        <div className="mt-6 mb-8">
+          <Suspense fallback={<StockIndicatorSkeleton />}>
+            <StockIndicator slug={slug} />
+          </Suspense>
+        </div>
         <Button
           type="button"
           icon="cart"
@@ -101,6 +108,9 @@ export function ProductDetailSkeleton() {
           lineCount={3}
           className="mt-6"
         />
+        <div className="mt-6">
+          <StockIndicatorSkeleton />
+        </div>
         <SkeletonPlaceholder className="mt-8 !h-12 !w-40" />
       </Column>
     </Grid>
