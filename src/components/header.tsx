@@ -23,7 +23,11 @@ export function Header({ cartBadge }: { cartBadge: ReactNode }) {
     <CarbonHeader aria-label="Swag Store">
       <SkipToContent href="#main-content" />
       <div className="app-header-inner">
-        <Link href="/" className="app-header-logo" aria-label="Swag Store, home">
+        <Link
+          href="/"
+          className="app-header-logo"
+          aria-label="Swag Store, home"
+        >
           <Image
             src="/brand/logo-lockup.svg"
             alt=""

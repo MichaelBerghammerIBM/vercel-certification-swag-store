@@ -9,6 +9,7 @@ export {
   Grid,
   Heading,
   Search,
+  SkeletonPlaceholder,
   SkeletonText,
   Theme,
   Tile,

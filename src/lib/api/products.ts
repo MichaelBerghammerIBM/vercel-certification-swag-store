@@ -3,7 +3,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { z } from "zod";
 
-import { apiFetch } from "@/lib/api/client";
+import { ApiError, apiFetch } from "@/lib/api/client";
 
 const productSchema = z.object({
   id: z.string(),
@@ -26,4 +26,34 @@ export async function getProducts(limit: number): Promise<Product[]> {
 
   const data = await apiFetch<unknown>(`/products?limit=${limit}`);
   return z.array(productSchema).parse(data);
+}
+
+// Cached per slug. Returns null for unknown products so callers can use notFound().
+export async function getProduct(slug: string): Promise<Product | null> {
+  "use cache";
+  cacheLife("products");
+  cacheTag("products", `product:${slug}`);
+
+  try {
+    const data = await apiFetch<unknown>(
+      `/products/${encodeURIComponent(slug)}`,
+    );
+    return productSchema.parse(data);
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
+  }
+}
+
+// Slugs prerendered at build time. Unknown slugs still render on demand.
+export async function listProductSlugs(): Promise<string[]> {
+  "use cache";
+  cacheLife("products");
+  cacheTag("products");
+
+  const data = await apiFetch<unknown>("/products?limit=100");
+  return z
+    .array(productSchema.pick({ slug: true }))
+    .parse(data)
+    .map((product) => product.slug);
 }

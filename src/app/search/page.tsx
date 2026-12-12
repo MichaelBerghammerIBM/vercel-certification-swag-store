@@ -1,6 +1,9 @@
 import { Suspense } from "react";
 
-import { SearchView, SearchViewSkeleton } from "@/components/search/search-view";
+import {
+  SearchView,
+  SearchViewSkeleton,
+} from "@/components/search/search-view";
 
 export const metadata = { title: "Search" };
 

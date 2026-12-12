@@ -5,7 +5,7 @@ import { Button as CarbonButton } from "@carbon/react";
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-const icons = { "arrow-right": ArrowRight, "cart": ShoppingCart };
+const icons = { "arrow-right": ArrowRight, cart: ShoppingCart };
 
 type ButtonProps = Omit<
   ComponentProps<typeof CarbonButton>,

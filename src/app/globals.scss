@@ -1,10 +1,10 @@
-@use 'sass:meta';
+@use "sass:meta";
 
 // Carbon lives in Tailwind's base layer so Tailwind utilities (mt-4, py-8, ...) can override it.
 // Carbon's own @font-face rules use legacy "~@ibm/plex" URLs that Turbopack can't resolve,
 // so they are disabled. IBM Plex is loaded with next/font in layout.tsx instead.
 @layer base {
-  @include meta.load-css('@carbon/react', $with: ('css--font-face': false));
+  @include meta.load-css("@carbon/react", $with: ("css--font-face": false));
 }
 
 // Carbon hardcodes the 'IBM Plex Sans' family name, next/font generates its own,
@@ -14,7 +14,7 @@ button,
 input,
 select,
 textarea,
-[class*='cds--'] {
+[class*="cds--"] {
   font-family: var(--font-plex-sans), system-ui, sans-serif;
 }
 
@@ -69,7 +69,8 @@ samp {
 
 .app-main {
   flex: 1 0 auto;
-  padding-block: calc(var(--header-height) + var(--content-padding)) var(--content-padding); // top clears the fixed header
+  padding-block: calc(var(--header-height) + var(--content-padding))
+    var(--content-padding); // top clears the fixed header
 }
 
 .cart-action {

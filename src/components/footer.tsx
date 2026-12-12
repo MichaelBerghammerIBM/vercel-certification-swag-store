@@ -29,14 +29,10 @@ export async function Footer() {
           <nav aria-label="Footer navigation">
             <ul>
               <li>
-                <NextLink href="/">
-                  Home
-                </NextLink>
+                <NextLink href="/">Home</NextLink>
               </li>
               <li>
-                <NextLink href="/search">
-                  Search
-                </NextLink>
+                <NextLink href="/search">Search</NextLink>
               </li>
             </ul>
           </nav>

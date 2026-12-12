@@ -14,7 +14,9 @@ export function SearchView({ query }: { query: string }) {
   return (
     <Grid>
       <Column sm={4} md={8} lg={16}>
-        <Heading className="cds--type-productive-heading-05 mb-6">Search</Heading>
+        <Heading className="cds--type-productive-heading-05 mb-6">
+          Search
+        </Heading>
         {/* A plain GET form keeps search working before JavaScript loads */}
         <form action="/search" method="get" className="mb-8">
           <Search

@@ -2,13 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Column, Grid, Heading } from "@/components/ui/carbon";
+import { formatPrice } from "@/lib/format";
 import { getProducts } from "@/lib/api/products";
-
-function formatPrice(cents: number, currency: string) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(
-    cents / 100,
-  );
-}
 
 export async function FeaturedProducts() {
   const products = await getProducts(6);
