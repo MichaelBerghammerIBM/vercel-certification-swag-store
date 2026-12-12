@@ -11,9 +11,15 @@ export class ApiError extends Error {
   }
 }
 
-export async function apiFetch<T>(path: string): Promise<T> {
+export async function apiFetch<T>(
+  path: string,
+  headers: Record<string, string> = {},
+): Promise<T> {
   const res = await fetch(`${env.SWAG_API_URL}${path}`, {
-    headers: { "x-vercel-protection-bypass": env.SWAG_API_BYPASS_TOKEN },
+    headers: {
+      "x-vercel-protection-bypass": env.SWAG_API_BYPASS_TOKEN,
+      ...headers,
+    },
   });
 
   if (!res.ok) {
