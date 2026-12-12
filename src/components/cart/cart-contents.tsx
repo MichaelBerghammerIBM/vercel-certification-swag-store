@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { Button } from "@/components/ui/button";
 import { CartItemControls } from "@/components/cart/cart-item-controls";
 import { getCurrentCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
@@ -11,9 +12,14 @@ export async function CartContents() {
 
   if (!cart || cart.items.length === 0) {
     return (
-      <p className="cds--type-body-01 px-6 py-6 text-(color:--cds-text-secondary)">
-        Your cart is empty.
-      </p>
+      <div className="flex flex-col items-start gap-4 px-6 py-6">
+        <p className="cds--type-body-01 text-(color:--cds-text-secondary)">
+          Your cart is empty.
+        </p>
+        <Button href="/search" kind="tertiary" icon="arrow-right">
+          Browse products
+        </Button>
+      </div>
     );
   }
 
