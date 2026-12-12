@@ -1,7 +1,6 @@
 import { ProductCard } from "@/components/product/product-card";
 import { Pagination } from "@/components/search/pagination";
 import type { Pagination as PaginationData, Product } from "@/lib/api/products";
-import { categoryLabel } from "@/lib/format";
 import {
   Column,
   Grid,
@@ -11,11 +10,12 @@ import {
 type SearchViewProps = {
   query: string;
   category: string;
+  categoryName?: string;
   products: Product[];
   pagination: PaginationData;
 };
 
-export function SearchView({ query, category, products, pagination }: SearchViewProps) {
+export function SearchView({ query, category, categoryName, products, pagination }: SearchViewProps) {
   const hrefForPage = (page: number) => {
     const params = new URLSearchParams();
     if (query) params.set("q", query);
@@ -25,7 +25,7 @@ export function SearchView({ query, category, products, pagination }: SearchView
     return search ? `/search?${search}` : "/search";
   };
 
-  const filters = [query && `“${query}”`, category && categoryLabel(category)]
+  const filters = [query && `“${query}”`, category && categoryName]
     .filter(Boolean)
     .join(" in ");
   const summary =

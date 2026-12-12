@@ -5,7 +5,7 @@ import { z } from "zod"
 import { SearchFilters } from "@/components/search/search-filters"
 import { SearchView, SearchViewSkeleton } from "@/components/search/search-view"
 import { Column, Grid, Heading } from "@/components/ui/carbon"
-import { listCategories, listProducts } from "@/lib/api/products"
+import { type Category, listCategories, listProducts } from "@/lib/api/products"
 
 const description = "Search and filter the Swag Store catalog by name or category."
 
@@ -54,12 +54,13 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
 
 const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value)
 
-async function SearchResults({ searchParams, categories }: { searchParams: PageProps<"/search">["searchParams"]; categories: string[] }) {
+async function SearchResults({ searchParams, categories }: { searchParams: PageProps<"/search">["searchParams"]; categories: Category[] }) {
   const params = await searchParams
   const query = first(params.q)?.trim() ?? ""
   const requested = first(params.category) ?? ""
   // The API rejects unknown categories, so ignore anything not in the catalog.
-  const category = categories.includes(requested) ? requested : ""
+  const selected = categories.find((item) => item.slug === requested)
+  const category = selected?.slug ?? ""
   const page = pageSchema.parse(first(params.page))
 
   // Without a search term or category this is the default catalog listing.
@@ -74,6 +75,7 @@ async function SearchResults({ searchParams, categories }: { searchParams: PageP
     <SearchView
       query={query}
       category={category}
+      categoryName={selected?.name}
       products={products}
       pagination={pagination}
     />

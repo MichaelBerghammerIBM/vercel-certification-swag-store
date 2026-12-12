@@ -65,15 +65,20 @@ export async function listProducts({
   };
 }
 
-// The API has no categories endpoint, so derive the list from the catalog.
-export async function listCategories(): Promise<string[]> {
+const categorySchema = z.object({
+  slug: z.string(),
+  name: z.string(),
+});
+
+export type Category = z.infer<typeof categorySchema>;
+
+export async function listCategories(): Promise<Category[]> {
   "use cache";
   cacheLife("products");
-  cacheTag("products");
+  cacheTag("products", "categories");
 
-  const data = await apiFetch<unknown>("/products?limit=100");
-  const products = z.array(productSchema.pick({ category: true })).parse(data);
-  return [...new Set(products.map((product) => product.category))].sort();
+  const data = await apiFetch<unknown>("/categories");
+  return z.array(categorySchema).parse(data);
 }
 
 // Cached per slug. Returns null for unknown products so callers can use notFound().

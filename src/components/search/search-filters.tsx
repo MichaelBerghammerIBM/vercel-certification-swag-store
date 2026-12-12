@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 
 import { Search } from "@/components/ui/carbon";
-import { categoryLabel } from "@/lib/format";
+import type { Category } from "@/lib/api/products";
 
 // Carbon's Search and Select forward extra props to the element, but their types omit `name`.
 const queryField = { name: "q" } as object;
@@ -15,7 +15,7 @@ const MIN_QUERY_LENGTH = 3;
 const DEBOUNCE_MS = 300;
 
 type FormProps = {
-  categories: string[];
+  categories: Category[];
   query: string;
   category: string;
 };
@@ -102,8 +102,8 @@ function FiltersForm({ categories, query, category }: FormProps) {
           onChange={(event) => event.currentTarget.form?.requestSubmit()}
         >
           <SelectItem value="" text="All categories" />
-          {categories.map((value) => (
-            <SelectItem key={value} value={value} text={categoryLabel(value)} />
+          {categories.map(({ slug, name }) => (
+            <SelectItem key={slug} value={slug} text={name} />
           ))}
         </Select>
       </div>
@@ -111,11 +111,11 @@ function FiltersForm({ categories, query, category }: FormProps) {
   );
 }
 
-function FiltersFromUrl({ categories }: { categories: string[] }) {
+function FiltersFromUrl({ categories }: { categories: Category[] }) {
   const params = useSearchParams();
   const query = params.get("q") ?? "";
   const requested = params.get("category") ?? "";
-  const category = categories.includes(requested) ? requested : "";
+  const category = categories.some((item) => item.slug === requested) ? requested : "";
 
   // The key remounts the uncontrolled select when the URL changes (back/forward, links).
   return (
@@ -130,7 +130,7 @@ function FiltersFromUrl({ categories }: { categories: string[] }) {
 
 // useSearchParams needs a Suspense boundary. The fallback is the same form without values,
 // so the field is visible immediately and never shows as a skeleton.
-export function SearchFilters({ categories }: { categories: string[] }) {
+export function SearchFilters({ categories }: { categories: Category[] }) {
   return (
     <Suspense
       fallback={<FiltersForm categories={categories} query="" category="" />}

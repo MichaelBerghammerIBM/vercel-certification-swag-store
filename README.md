@@ -59,7 +59,7 @@ Every route has a prerendered static shell. Shared data → `use cache`. Request
 | D2  | Catalog reads are cached and tagged                | `products` for everything, `product:<slug>` per product. Allows `updateTag` (Server Action) or `revalidateTag(…, 'max')` (webhook) later, not needed for the assignment                                                                               |
 | D3  | Stock is never cached                              | `Purchase` fetches stock once and passes it to the indicator (`lowStock` → "Only n left"), the `NumberInput` max and the disabled button                                                                                                              |
 | D4  | Promo is cached for minutes                        | `/promotions` returns a random active promo per call. Uncached = new banner on every request. A few minutes of the same promo is fine and saves an API call per page view. If the API fails the banner is just hidden                                 |
-| D5  | Cart lives on the API, app only keeps the token    | httpOnly cookie `cart_token`, `sameSite=lax`, `secure` in prod, 30 days. API drops carts after 24 h inactivity → stale token = empty cart, next add creates a new one and retries once                                                                |
+| D5  | Cart lives on the API, app only keeps the token    | httpOnly cookie `cart_token`, `sameSite=lax`, `secure` in prod, session cookie (no expiry, cleared when the browser closes). API drops carts after 24 h inactivity → stale token = empty cart, next add creates a new one and retries once                                                                |
 | D6  | Cart mutations are Server Actions                  | zod validation (actions are public POST endpoints), stock re-checked on the server incl. what's already in the cart (3 + 3 must not pass with 5 in stock). The API doesn't check stock on update, so the action does                                  |
 | D7  | `refresh()` after every cart action                | Only creating a cart sets a cookie (which re-renders anyway). Update/remove only call the API, without `refresh()` badge and panel would be stale. No `updateTag` / `revalidatePath`, nothing cart-related is cached                                  |
 | D8  | `getCurrentCart` wrapped in React `cache()`        | Badge and panel need the cart in the same request → one API call                                                                                                                                                                                      |
@@ -74,7 +74,6 @@ Every route has a prerendered static shell. Shared data → `use cache`. Request
 
 - Search has no pending indicator on client-side navigation yet (old results stay until the new ones arrive)
 - No `error.tsx` around stock / cart, an API outage there breaks the page
-- Categories are derived from `/products?limit=100` instead of `/categories`
 
 ## How I built this
 
