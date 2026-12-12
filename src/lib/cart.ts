@@ -1,6 +1,7 @@
 import "server-only"
 
 import { cookies } from "next/headers"
+import { cache } from "react"
 
 import { ApiError } from "@/lib/api/client"
 import { getCart } from "@/lib/api/cart"
@@ -13,7 +14,7 @@ export async function getCartToken() {
 }
 
 // Null when there is no cart yet (or the stored token is unknown or expired).
-export async function getCurrentCart() {
+export const getCurrentCart = cache(async () => {
   const token = await getCartToken()
   if (!token) return null
 
@@ -23,7 +24,7 @@ export async function getCurrentCart() {
     if (error instanceof ApiError && error.status < 500) return null
     throw error
   }
-}
+})
 
 export async function getCartItemCount() {
   const cart = await getCurrentCart()
