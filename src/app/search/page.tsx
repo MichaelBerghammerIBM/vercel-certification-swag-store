@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 
-import { SearchView, SearchViewSkeleton } from "@/features/search/search-view";
+import { SearchView, SearchViewSkeleton } from "@/components/search/search-view";
 
-export const metadata = { title: "Search | Swag Store" };
+export const metadata = { title: "Search" };
 
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (

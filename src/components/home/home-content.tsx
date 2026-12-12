@@ -1,8 +1,7 @@
-"use client";
-
-import { Button, Column, Grid, Heading, Tile } from "@carbon/react";
-import { ArrowRight } from "@carbon/icons-react";
 import Link from "next/link";
+
+import { Button, Column, Grid, Heading, Tile } from "@/components/ui/carbon";
+import { ArrowRight } from "@/components/ui/icons";
 
 export function HomeContent() {
   return (

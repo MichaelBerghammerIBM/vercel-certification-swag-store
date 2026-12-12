@@ -1,26 +1,24 @@
-"use client";
+import {
+  Column,
+  Grid,
+  Heading,
+  Search,
+  SkeletonText,
+  Tile,
+} from "@/components/ui/carbon";
 
-import { Column, Grid, Heading, Search, SkeletonText, Tile } from "@carbon/react";
-import { useRouter } from "next/navigation";
-import { useRef, type FormEvent } from "react";
+// Carbon's Search forwards extra props to the <input>, but its types omit `name`.
+const queryField = { name: "q" } as object;
 
 export function SearchView({ query }: { query: string }) {
-  const router = useRouter();
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const value = inputRef.current?.value.trim() ?? "";
-    router.push(value ? `/search?q=${encodeURIComponent(value)}` : "/search");
-  }
-
   return (
     <Grid>
       <Column sm={4} md={8} lg={16}>
         <Heading className="cds--type-productive-heading-05 mb-6">Search</Heading>
-        <form onSubmit={handleSubmit} className="mb-8">
+        {/* A plain GET form keeps search working before JavaScript loads */}
+        <form action="/search" method="get" className="mb-8">
           <Search
-            ref={inputRef}
+            {...queryField}
             size="lg"
             labelText="Search products"
             placeholder="Search swag"

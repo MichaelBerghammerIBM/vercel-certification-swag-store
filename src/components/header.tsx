@@ -9,11 +9,13 @@ import {
   HeaderNavigation,
   SkipToContent,
 } from "@carbon/react";
-import { Search } from "@carbon/icons-react";
+import { Search, ShoppingCart } from "@carbon/icons-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import type { ReactNode } from "react";
 
-export function Header() {
+// cartBadge is a streamed Server Component slot, so the header itself stays in the static shell.
+export function Header({ cartBadge }: { cartBadge: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -44,6 +46,14 @@ export function Header() {
           >
             <Search size={20} />
           </HeaderGlobalAction>
+          <Link
+            href="/cart"
+            aria-label="Cart"
+            className="cds--header__action cart-link"
+          >
+            <ShoppingCart size={20} />
+            {cartBadge}
+          </Link>
         </HeaderGlobalBar>
       </div>
     </CarbonHeader>

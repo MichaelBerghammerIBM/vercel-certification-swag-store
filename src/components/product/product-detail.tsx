@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -8,8 +6,8 @@ import {
   Grid,
   Heading,
   SkeletonText,
-} from "@carbon/react";
-import { Image as ImageIcon, ShoppingCart } from "@carbon/icons-react";
+} from "@/components/ui/carbon";
+import { Image as ImageIcon, ShoppingCart } from "@/components/ui/icons";
 
 export function ProductDetail({ slug }: { slug: string }) {
   return (
