@@ -1,9 +1,30 @@
 @use 'sass:meta';
 
 // Carbon lives in Tailwind's base layer so Tailwind utilities (mt-4, py-8, ...) can override it.
+// Carbon's own @font-face rules use legacy "~@ibm/plex" URLs that Turbopack can't resolve,
+// so they are disabled and the IBM Plex files are self-hosted in ./fonts below.
 @layer base {
-  @include meta.load-css('@carbon/react');
+  @include meta.load-css('@carbon/react', $with: ('css--font-face': false));
 }
+
+@mixin plex($family, $weight, $style, $file) {
+  @font-face {
+    font-family: $family;
+    font-style: $style;
+    font-weight: $weight;
+    font-display: swap;
+    src: url('./fonts/#{$file}.woff2') format('woff2');
+  }
+}
+
+@include plex('IBM Plex Sans', 300, normal, 'ibm-plex-sans-latin-300-normal');
+@include plex('IBM Plex Sans', 300, italic, 'ibm-plex-sans-latin-300-italic');
+@include plex('IBM Plex Sans', 400, normal, 'ibm-plex-sans-latin-400-normal');
+@include plex('IBM Plex Sans', 400, italic, 'ibm-plex-sans-latin-400-italic');
+@include plex('IBM Plex Sans', 600, normal, 'ibm-plex-sans-latin-600-normal');
+@include plex('IBM Plex Sans', 600, italic, 'ibm-plex-sans-latin-600-italic');
+@include plex('IBM Plex Mono', 400, normal, 'ibm-plex-mono-latin-400-normal');
+@include plex('IBM Plex Mono', 600, normal, 'ibm-plex-mono-latin-600-normal');
 
 :root {
   --header-height: 3rem;
@@ -37,4 +58,22 @@
 .app-main {
   flex: 1 0 auto;
   padding-block: calc(var(--header-height) + var(--content-padding)) var(--content-padding); // top clears the fixed header
+}
+
+.cart-link {
+  position: relative;
+}
+
+.cart-badge {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.25rem;
+  min-inline-size: 1rem;
+  padding-inline: 0.25rem;
+  border-radius: 0.5rem;
+  background: var(--cds-support-error, #da1e28);
+  color: #fff;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  text-align: center;
 }
