@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { Suspense } from "react";
 
 import { CartBadge } from "@/components/cart-badge";
@@ -6,6 +7,21 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import "./tailwind.css";
 import "./globals.scss";
+
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "600"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-plex-sans",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  display: "swap",
+  variable: "--font-plex-mono",
+});
 
 const siteName = "Swag Store";
 const description = "Vercel Swag Store built with Next.js and IBM Carbon.";
@@ -30,7 +46,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${plexSans.variable} ${plexMono.variable}`}>
       <body className="app-body">
         {/* usePathname() in the header needs a Suspense boundary under Cache Components */}
         <Suspense fallback={null}>

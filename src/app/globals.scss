@@ -2,29 +2,28 @@
 
 // Carbon lives in Tailwind's base layer so Tailwind utilities (mt-4, py-8, ...) can override it.
 // Carbon's own @font-face rules use legacy "~@ibm/plex" URLs that Turbopack can't resolve,
-// so they are disabled and the IBM Plex files are self-hosted in ./fonts below.
+// so they are disabled. IBM Plex is loaded with next/font in layout.tsx instead.
 @layer base {
   @include meta.load-css('@carbon/react', $with: ('css--font-face': false));
 }
 
-@mixin plex($family, $weight, $style, $file) {
-  @font-face {
-    font-family: $family;
-    font-style: $style;
-    font-weight: $weight;
-    font-display: swap;
-    src: url('./fonts/#{$file}.woff2') format('woff2');
-  }
+// Carbon hardcodes the 'IBM Plex Sans' family name, next/font generates its own,
+// so point Carbon's elements at the next/font variables (unlayered, wins over the base layer).
+body,
+button,
+input,
+select,
+textarea,
+[class*='cds--'] {
+  font-family: var(--font-plex-sans), system-ui, sans-serif;
 }
 
-@include plex('IBM Plex Sans', 300, normal, 'ibm-plex-sans-latin-300-normal');
-@include plex('IBM Plex Sans', 300, italic, 'ibm-plex-sans-latin-300-italic');
-@include plex('IBM Plex Sans', 400, normal, 'ibm-plex-sans-latin-400-normal');
-@include plex('IBM Plex Sans', 400, italic, 'ibm-plex-sans-latin-400-italic');
-@include plex('IBM Plex Sans', 600, normal, 'ibm-plex-sans-latin-600-normal');
-@include plex('IBM Plex Sans', 600, italic, 'ibm-plex-sans-latin-600-italic');
-@include plex('IBM Plex Mono', 400, normal, 'ibm-plex-mono-latin-400-normal');
-@include plex('IBM Plex Mono', 600, normal, 'ibm-plex-mono-latin-600-normal');
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-plex-mono), monospace;
+}
 
 :root {
   --header-height: 3rem;
