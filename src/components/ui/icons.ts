@@ -1,3 +1,3 @@
 "use client";
 
-export { Image, Search, ShoppingCart } from "@carbon/icons-react";
+export { ChevronLeft, ChevronRight, Image, Search, ShoppingCart } from "@carbon/icons-react";

@@ -17,10 +17,23 @@ type ApiOptions = {
   body?: unknown;
 };
 
-export async function apiFetch<T>(
+export async function apiFetch<T>(path: string, options?: ApiOptions): Promise<T> {
+  const { data } = await apiRequest<T, unknown>(path, options);
+  return data;
+}
+
+// For list endpoints that also return pagination in a top-level "meta" field.
+export async function apiFetchWithMeta<T, M>(
+  path: string,
+  options?: ApiOptions,
+): Promise<{ data: T; meta: M }> {
+  return apiRequest<T, M>(path, options);
+}
+
+async function apiRequest<T, M>(
   path: string,
   { method = "GET", headers = {}, body }: ApiOptions = {},
-): Promise<T> {
+): Promise<{ data: T; meta: M }> {
   const res = await fetch(`${env.SWAG_API_URL}${path}`, {
     method,
     headers: {
@@ -35,6 +48,6 @@ export async function apiFetch<T>(
     throw new ApiError(res.status, path);
   }
 
-  const json = (await res.json()) as { success: boolean; data: T };
-  return json.data;
+  const json = (await res.json()) as { success: boolean; data: T; meta: M };
+  return { data: json.data, meta: json.meta };
 }

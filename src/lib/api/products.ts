@@ -3,7 +3,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { z } from "zod";
 
-import { ApiError, apiFetch } from "@/lib/api/client";
+import { ApiError, apiFetch, apiFetchWithMeta } from "@/lib/api/client";
 
 const productSchema = z.object({
   id: z.string(),
@@ -26,6 +26,39 @@ export async function getFeaturedProducts(limit: number): Promise<Product[]> {
 
   const data = await apiFetch<unknown>(`/products?featured=true&limit=${limit}`);
   return z.array(productSchema).parse(data);
+}
+
+const paginationSchema = z.object({
+  page: z.number(),
+  limit: z.number(),
+  total: z.number(),
+  totalPages: z.number(),
+});
+
+export type Pagination = z.infer<typeof paginationSchema>;
+
+// One page of the catalog, optionally filtered by a search term. Cached per page and term.
+export async function listProducts({
+  page,
+  limit,
+  search,
+}: {
+  page: number;
+  limit: number;
+  search?: string;
+}): Promise<{ products: Product[]; pagination: Pagination }> {
+  "use cache";
+  cacheLife("products");
+  cacheTag("products");
+
+  const params = new URLSearchParams({ page: String(page), limit: String(limit) });
+  if (search) params.set("search", search);
+
+  const { data, meta } = await apiFetchWithMeta<unknown, unknown>(`/products?${params}`);
+  return {
+    products: z.array(productSchema).parse(data),
+    pagination: z.object({ pagination: paginationSchema }).parse(meta).pagination,
+  };
 }
 
 // Cached per slug. Returns null for unknown products so callers can use notFound().

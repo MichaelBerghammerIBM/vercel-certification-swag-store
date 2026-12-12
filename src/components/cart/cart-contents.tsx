@@ -32,7 +32,7 @@ export async function CartContents() {
           return (
             <li
               key={item.productId}
-              className="flex gap-4 border-b border-(--cds-border-subtle) px-6 py-5"
+              className="flex gap-4 border-b border-(color:--cds-border-subtle) px-6 py-5"
             >
               <div className="relative size-20 shrink-0 overflow-hidden bg-(--cds-layer-02)">
                 {image ? (
