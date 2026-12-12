@@ -46,14 +46,16 @@ export function Header({ cartBadge }: { cartBadge: ReactNode }) {
           >
             <Search size={20} />
           </HeaderGlobalAction>
-          <Link
-            href="/cart"
+          <span className="app-header-divider" aria-hidden="true" />
+          <HeaderGlobalAction
             aria-label="Cart"
-            className="cds--header__action cart-link"
+            tooltipAlignment="end"
+            className="cart-action"
+            onClick={() => router.push("/cart")}
           >
             <ShoppingCart size={20} />
             {cartBadge}
-          </Link>
+          </HeaderGlobalAction>
         </HeaderGlobalBar>
       </div>
     </CarbonHeader>

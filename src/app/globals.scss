@@ -41,6 +41,7 @@
   display: flex;
   align-items: center;
   inline-size: 100%;
+  block-size: 100%; // lets nav items fill the full header height
   max-inline-size: 99rem;
   margin-inline: auto;
 
@@ -60,7 +61,7 @@
   padding-block: calc(var(--header-height) + var(--content-padding)) var(--content-padding); // top clears the fixed header
 }
 
-.cart-link {
+.cart-action {
   position: relative;
 }
 
@@ -76,4 +77,33 @@
   font-size: 0.6875rem;
   line-height: 1rem;
   text-align: center;
+}
+
+// Vertical "|" separator between the header actions.
+.app-header-divider {
+  align-self: center;
+  inline-size: 1px;
+  block-size: 1.5rem;
+  background: var(--cds-border-subtle);
+}
+
+// Active nav item: plain text underline, no fill and no bar.
+.cds--header__menu-item {
+  cursor: pointer;
+}
+
+.cds--header__menu-item--current,
+a.cds--header__menu-item[aria-current="page"] {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.cds--header__menu-item--current::after,
+a.cds--header__menu-item[aria-current="page"]::after {
+  content: none;
+}
+
+.cds--header__action {
+  cursor: pointer;
 }
