@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Suspense } from "react";
 
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { PromoBanner } from "@/components/promo-banner";
 import "./tailwind.css";
 import "./globals.scss";
 
@@ -48,6 +50,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="app-body">
         <Header />
         <main id="main-content" className="app-main">
+          <Suspense fallback={null}>
+            <PromoBanner />
+          </Suspense>
           {children}
         </main>
         <Footer />

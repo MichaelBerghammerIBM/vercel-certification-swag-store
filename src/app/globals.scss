@@ -28,6 +28,7 @@ samp {
 :root {
   --header-height: 3rem;
   --content-padding: 2rem;
+  --banner-height: 3rem;
 }
 
 // Carbon's header is fixed at 3rem by default, drive it from the variable.
@@ -70,8 +71,31 @@ samp {
 
 .app-main {
   flex: 1 0 auto;
-  padding-block: calc(var(--header-height) + var(--content-padding))
-    var(--content-padding); // top clears the fixed header
+  position: relative; // anchors the promo banner
+  padding-block: calc(
+      var(--header-height) + var(--banner-height) + var(--content-padding)
+    )
+    var(--content-padding); // top clears the fixed header and the promo banner
+}
+
+// Absolutely positioned in the space reserved by .app-main, so streaming it in never shifts content.
+.promo-banner {
+  position: absolute;
+  inset-block-start: var(--header-height);
+  inset-inline: 0;
+  animation: promo-banner-in 400ms ease-out both;
+}
+
+@keyframes promo-banner-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-banner {
+    animation: none;
+  }
 }
 
 .cart-action {
