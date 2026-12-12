@@ -6,7 +6,18 @@ import { apiFetch } from "@/lib/api/client";
 
 const cartSchema = z.object({
   token: z.string(),
-  items: z.array(z.object({ productId: z.string(), quantity: z.number() })),
+  items: z.array(
+    z.object({
+      productId: z.string(),
+      quantity: z.number(),
+      lineTotal: z.number(), // cents
+      product: z.object({
+        name: z.string(),
+        slug: z.string(),
+        images: z.array(z.string()),
+      }),
+    }),
+  ),
   totalItems: z.number(),
   subtotal: z.number(), // cents
   currency: z.string(),

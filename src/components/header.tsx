@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { CartContents } from "@/components/cart/cart-contents";
+import { CartOverlay } from "@/components/cart/cart-overlay";
 import { CartBadge } from "@/components/cart-badge";
 import { ActiveNavLinks, NavLinks } from "@/components/main-nav";
 import {
@@ -9,7 +11,7 @@ import {
   HeaderGlobalBar,
   SkipToContent,
 } from "@/components/ui/carbon";
-import { Search, ShoppingCart } from "@/components/ui/icons";
+import { Search } from "@/components/ui/icons";
 
 // Server Component: logo, nav links and action icons are all prerendered in the static shell.
 // Only the active-link highlight and the cart count stream in.
@@ -39,16 +41,21 @@ export function Header() {
             <Search size={20} />
           </Link>
           <span className="app-header-divider" aria-hidden="true" />
-          <Link
-            href="/cart"
-            className="cds--header__action cart-action"
-            aria-label="Cart"
+          <CartOverlay
+            badge={
+              <Suspense fallback={null}>
+                <CartBadge />
+              </Suspense>
+            }
           >
-            <ShoppingCart size={20} />
-            <Suspense fallback={null}>
-              <CartBadge />
+            <Suspense
+              fallback={
+                <p className="cds--type-body-01 px-6 py-6">Loading cart…</p>
+              }
+            >
+              <CartContents />
             </Suspense>
-          </Link>
+          </CartOverlay>
         </HeaderGlobalBar>
       </div>
     </CarbonHeader>

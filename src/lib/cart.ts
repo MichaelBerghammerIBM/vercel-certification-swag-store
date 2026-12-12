@@ -12,16 +12,20 @@ export async function getCartToken() {
   return store.get(CART_COOKIE)?.value
 }
 
-export async function getCartItemCount() {
+// Null when there is no cart yet (or the stored token is unknown or expired).
+export async function getCurrentCart() {
   const token = await getCartToken()
-  if (!token) return 0
+  if (!token) return null
 
   try {
-    const cart = await getCart(token)
-    return cart.totalItems
+    return await getCart(token)
   } catch (error) {
-    // An unknown or expired token just means an empty cart.
-    if (error instanceof ApiError && error.status < 500) return 0
+    if (error instanceof ApiError && error.status < 500) return null
     throw error
   }
+}
+
+export async function getCartItemCount() {
+  const cart = await getCurrentCart()
+  return cart?.totalItems ?? 0
 }

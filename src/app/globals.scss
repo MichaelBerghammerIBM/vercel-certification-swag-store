@@ -77,6 +77,31 @@ samp {
   position: relative;
 }
 
+.cart-overlay {
+  display: flex;
+}
+
+// Wider than Carbon default 16rem panel so product names fit.
+.cart-panel.cds--header-panel--expanded {
+  inline-size: min(24rem, 100vw);
+  overflow-y: auto;
+  background: var(--cds-background); // same surface as the header
+  border-inline-start: 1px solid var(--cds-border-subtle);
+}
+
+.cart-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-start: 1.5rem;
+  border-block-end: 1px solid var(--cds-border-subtle);
+
+  h2 {
+    margin: 0;
+    color: var(--cds-text-primary);
+  }
+}
+
 .cart-badge {
   position: absolute;
   inset-block-start: 0.5rem;
