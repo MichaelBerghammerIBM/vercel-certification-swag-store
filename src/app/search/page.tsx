@@ -1,58 +1,66 @@
-import { Suspense } from "react";
-import { z } from "zod";
+import type { Metadata } from "next"
+import { Suspense } from "react"
+import { z } from "zod"
 
-import { SearchFilters } from "@/components/search/search-filters";
-import {
-  SearchView,
-  SearchViewSkeleton,
-} from "@/components/search/search-view";
-import { Column, Grid, Heading } from "@/components/ui/carbon";
-import { listCategories, listProducts } from "@/lib/api/products";
+import { SearchFilters } from "@/components/search/search-filters"
+import { SearchView, SearchViewSkeleton } from "@/components/search/search-view"
+import { Column, Grid, Heading } from "@/components/ui/carbon"
+import { listCategories, listProducts } from "@/lib/api/products"
 
-export const metadata = { title: "Search" };
+const description = "Search and filter the Swag Store catalog by name or category."
 
-const PAGE_SIZE = 5;
+export const metadata: Metadata = {
+  title: "Search",
+  description,
+  openGraph: {
+    siteName: "Swag Store",
+    type: "website",
+    title: "Search | Swag Store",
+    description,
+    url: "/search",
+  },
+}
 
-const pageSchema = z.coerce.number().int().min(1).catch(1);
+const PAGE_SIZE = 5
+
+const pageSchema = z.coerce.number().int().min(1).catch(1)
 
 // Title and filters are part of the static shell. Only the results depend on the URL
 // and stream in behind the skeleton.
 export default async function SearchPage({ searchParams }: PageProps<"/search">) {
-  const categories = await listCategories();
+  const categories = await listCategories()
 
   return (
     <>
       <Grid>
-        <Column sm={4} md={8} lg={16}>
-          <Heading className="cds--type-productive-heading-05 mb-6">
-            Search
-          </Heading>
+        <Column
+          sm={4}
+          md={8}
+          lg={16}
+        >
+          <Heading className="cds--type-productive-heading-05 mb-6">Search</Heading>
           <SearchFilters categories={categories} />
         </Column>
       </Grid>
       <Suspense fallback={<SearchViewSkeleton />}>
-        <SearchResults searchParams={searchParams} categories={categories} />
+        <SearchResults
+          searchParams={searchParams}
+          categories={categories}
+        />
       </Suspense>
     </>
-  );
+  )
 }
 
-const first = (value: string | string[] | undefined) =>
-  Array.isArray(value) ? value[0] : value;
+const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value)
 
-async function SearchResults({
-  searchParams,
-  categories,
-}: {
-  searchParams: PageProps<"/search">["searchParams"];
-  categories: string[];
-}) {
-  const params = await searchParams;
-  const query = first(params.q)?.trim() ?? "";
-  const requested = first(params.category) ?? "";
+async function SearchResults({ searchParams, categories }: { searchParams: PageProps<"/search">["searchParams"]; categories: string[] }) {
+  const params = await searchParams
+  const query = first(params.q)?.trim() ?? ""
+  const requested = first(params.category) ?? ""
   // The API rejects unknown categories, so ignore anything not in the catalog.
-  const category = categories.includes(requested) ? requested : "";
-  const page = pageSchema.parse(first(params.page));
+  const category = categories.includes(requested) ? requested : ""
+  const page = pageSchema.parse(first(params.page))
 
   // Without a search term or category this is the default catalog listing.
   const { products, pagination } = await listProducts({
@@ -60,7 +68,7 @@ async function SearchResults({
     limit: PAGE_SIZE,
     search: query || undefined,
     category: category || undefined,
-  });
+  })
 
   return (
     <SearchView
@@ -69,5 +77,5 @@ async function SearchResults({
       products={products}
       pagination={pagination}
     />
-  );
+  )
 }
