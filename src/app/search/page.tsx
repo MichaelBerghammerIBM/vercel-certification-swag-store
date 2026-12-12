@@ -1,11 +1,13 @@
 import { Suspense } from "react";
 import { z } from "zod";
 
+import { SearchFilters } from "@/components/search/search-filters";
 import {
   SearchView,
   SearchViewSkeleton,
 } from "@/components/search/search-view";
-import { listProducts } from "@/lib/api/products";
+import { Column, Grid, Heading } from "@/components/ui/carbon";
+import { listCategories, listProducts } from "@/lib/api/products";
 
 export const metadata = { title: "Search" };
 
@@ -13,31 +15,59 @@ const PAGE_SIZE = 5;
 
 const pageSchema = z.coerce.number().int().min(1).catch(1);
 
-export default function SearchPage({ searchParams }: PageProps<"/search">) {
+// Title and filters are part of the static shell. Only the results depend on the URL
+// and stream in behind the skeleton.
+export default async function SearchPage({ searchParams }: PageProps<"/search">) {
+  const categories = await listCategories();
+
   return (
-    <Suspense fallback={<SearchViewSkeleton />}>
-      <SearchResults searchParams={searchParams} />
-    </Suspense>
+    <>
+      <Grid>
+        <Column sm={4} md={8} lg={16}>
+          <Heading className="cds--type-productive-heading-05 mb-6">
+            Search
+          </Heading>
+          <SearchFilters categories={categories} />
+        </Column>
+      </Grid>
+      <Suspense fallback={<SearchViewSkeleton />}>
+        <SearchResults searchParams={searchParams} categories={categories} />
+      </Suspense>
+    </>
   );
 }
 
+const first = (value: string | string[] | undefined) =>
+  Array.isArray(value) ? value[0] : value;
+
 async function SearchResults({
   searchParams,
+  categories,
 }: {
   searchParams: PageProps<"/search">["searchParams"];
+  categories: string[];
 }) {
-  const { q, page } = await searchParams;
-  const query = (Array.isArray(q) ? q[0] : q)?.trim() ?? "";
-  const pageNumber = pageSchema.parse(Array.isArray(page) ? page[0] : page);
+  const params = await searchParams;
+  const query = first(params.q)?.trim() ?? "";
+  const requested = first(params.category) ?? "";
+  // The API rejects unknown categories, so ignore anything not in the catalog.
+  const category = categories.includes(requested) ? requested : "";
+  const page = pageSchema.parse(first(params.page));
 
-  // Without a search term this is the default catalog listing.
+  // Without a search term or category this is the default catalog listing.
   const { products, pagination } = await listProducts({
-    page: pageNumber,
+    page,
     limit: PAGE_SIZE,
     search: query || undefined,
+    category: category || undefined,
   });
 
   return (
-    <SearchView query={query} products={products} pagination={pagination} />
+    <SearchView
+      query={query}
+      category={category}
+      products={products}
+      pagination={pagination}
+    />
   );
 }

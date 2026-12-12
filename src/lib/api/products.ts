@@ -10,6 +10,7 @@ const productSchema = z.object({
   name: z.string(),
   slug: z.string(),
   description: z.string(),
+  category: z.string(),
   price: z.number(), // minor units (cents)
   currency: z.string(),
   images: z.array(z.string()),
@@ -42,10 +43,12 @@ export async function listProducts({
   page,
   limit,
   search,
+  category,
 }: {
   page: number;
   limit: number;
   search?: string;
+  category?: string;
 }): Promise<{ products: Product[]; pagination: Pagination }> {
   "use cache";
   cacheLife("products");
@@ -53,12 +56,24 @@ export async function listProducts({
 
   const params = new URLSearchParams({ page: String(page), limit: String(limit) });
   if (search) params.set("search", search);
+  if (category) params.set("category", category);
 
   const { data, meta } = await apiFetchWithMeta<unknown, unknown>(`/products?${params}`);
   return {
     products: z.array(productSchema).parse(data),
     pagination: z.object({ pagination: paginationSchema }).parse(meta).pagination,
   };
+}
+
+// The API has no categories endpoint, so derive the list from the catalog.
+export async function listCategories(): Promise<string[]> {
+  "use cache";
+  cacheLife("products");
+  cacheTag("products");
+
+  const data = await apiFetch<unknown>("/products?limit=100");
+  const products = z.array(productSchema.pick({ category: true })).parse(data);
+  return [...new Set(products.map((product) => product.category))].sort();
 }
 
 // Cached per slug. Returns null for unknown products so callers can use notFound().
