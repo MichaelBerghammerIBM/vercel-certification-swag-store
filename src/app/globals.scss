@@ -1,1 +1,40 @@
-@use '@carbon/react';
+@use 'sass:meta';
+
+// Carbon lives in Tailwind's base layer so Tailwind utilities (mt-4, py-8, ...) can override it.
+@layer base {
+  @include meta.load-css('@carbon/react');
+}
+
+:root {
+  --header-height: 3rem;
+  --content-padding: 2rem;
+}
+
+// Carbon's header is fixed at 3rem by default, drive it from the variable.
+.cds--header {
+  block-size: var(--header-height);
+}
+
+// Aligns header content with Carbon's Grid (same max width and side gutters).
+.app-header-inner {
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  max-inline-size: 99rem;
+  margin-inline: auto;
+
+  @media (min-width: 42rem) {
+    padding-inline: 1rem; // Grid gutter (2rem) minus HeaderName's own 1rem padding
+  }
+}
+
+.app-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1 0 auto;
+  padding-block: calc(var(--header-height) + var(--content-padding)) var(--content-padding); // top clears the fixed header
+}
