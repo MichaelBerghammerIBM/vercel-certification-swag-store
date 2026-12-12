@@ -84,8 +84,8 @@ samp {
   min-inline-size: 1rem;
   padding-inline: 0.25rem;
   border-radius: 0.5rem;
-  background: var(--cds-support-error, #da1e28);
-  color: #fff;
+  background: var(--cds-support-error);
+  color: var(--cds-text-on-color);
   font-size: 0.6875rem;
   line-height: 1rem;
   text-align: center;
@@ -116,6 +116,16 @@ a.cds--header__menu-item[aria-current="page"]::after {
   content: none;
 }
 
+// Header actions are real links (prefetch, correct semantics), so they need the centering,
+// icon colour and no-underline that Carbon only gives its button variant.
 .cds--header__action {
   cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  color: var(--cds-icon-secondary);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--cds-icon-primary);
+  }
 }

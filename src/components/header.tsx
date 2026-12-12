@@ -1,24 +1,19 @@
-"use client";
-
-import {
-  Header as CarbonHeader,
-  HeaderGlobalAction,
-  HeaderGlobalBar,
-  HeaderMenuItem,
-  HeaderNavigation,
-  SkipToContent,
-} from "@carbon/react";
-import { Search, ShoppingCart } from "@carbon/icons-react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import type { ReactNode } from "react";
+import { Suspense } from "react";
 
-// cartBadge is a streamed Server Component slot, so the header itself stays in the static shell.
-export function Header({ cartBadge }: { cartBadge: ReactNode }) {
-  const pathname = usePathname();
-  const router = useRouter();
+import { CartBadge } from "@/components/cart-badge";
+import { ActiveNavLinks, NavLinks } from "@/components/main-nav";
+import {
+  CarbonHeader,
+  HeaderGlobalBar,
+  SkipToContent,
+} from "@/components/ui/carbon";
+import { Search, ShoppingCart } from "@/components/ui/icons";
 
+// Server Component: logo, nav links and action icons are all prerendered in the static shell.
+// Only the active-link highlight and the cart count stream in.
+export function Header() {
   return (
     <CarbonHeader aria-label="Swag Store">
       <SkipToContent href="#main-content" />
@@ -36,36 +31,24 @@ export function Header({ cartBadge }: { cartBadge: ReactNode }) {
             priority
           />
         </Link>
-        <HeaderNavigation aria-label="Main navigation">
-          <HeaderMenuItem as={Link} href="/" isCurrentPage={pathname === "/"}>
-            Home
-          </HeaderMenuItem>
-          <HeaderMenuItem
-            as={Link}
-            href="/search"
-            isCurrentPage={pathname === "/search"}
-          >
-            Search
-          </HeaderMenuItem>
-        </HeaderNavigation>
+        <Suspense fallback={<NavLinks active={null} />}>
+          <ActiveNavLinks />
+        </Suspense>
         <HeaderGlobalBar>
-          <HeaderGlobalAction
-            aria-label="Search"
-            tooltipAlignment="end"
-            onClick={() => router.push("/search")}
-          >
+          <Link href="/search" className="cds--header__action" aria-label="Search">
             <Search size={20} />
-          </HeaderGlobalAction>
+          </Link>
           <span className="app-header-divider" aria-hidden="true" />
-          <HeaderGlobalAction
+          <Link
+            href="/cart"
+            className="cds--header__action cart-action"
             aria-label="Cart"
-            tooltipAlignment="end"
-            className="cart-action"
-            onClick={() => router.push("/cart")}
           >
             <ShoppingCart size={20} />
-            {cartBadge}
-          </HeaderGlobalAction>
+            <Suspense fallback={null}>
+              <CartBadge />
+            </Suspense>
+          </Link>
         </HeaderGlobalBar>
       </div>
     </CarbonHeader>

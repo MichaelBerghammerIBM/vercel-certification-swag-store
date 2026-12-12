@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
-import { Suspense } from "react";
 
-import { CartBadge } from "@/components/cart-badge";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import "./tailwind.css";
@@ -46,18 +44,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${plexSans.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`cds--white ${plexSans.variable} ${plexMono.variable}`}>
       <body className="app-body">
-        {/* usePathname() in the header needs a Suspense boundary under Cache Components */}
-        <Suspense fallback={null}>
-          <Header
-            cartBadge={
-              <Suspense fallback={null}>
-                <CartBadge />
-              </Suspense>
-            }
-          />
-        </Suspense>
+        <Header />
         <main id="main-content" className="app-main">
           {children}
         </main>

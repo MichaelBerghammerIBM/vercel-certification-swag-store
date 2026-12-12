@@ -3,10 +3,10 @@ import Link from "next/link";
 
 import { Column, Grid, Heading } from "@/components/ui/carbon";
 import { formatPrice } from "@/lib/format";
-import { getProducts } from "@/lib/api/products";
+import { getFeaturedProducts } from "@/lib/api/products";
 
 export async function FeaturedProducts() {
-  const products = await getProducts(6);
+  const products = await getFeaturedProducts(6);
 
   return (
     <Grid className="py-8">
@@ -24,7 +24,7 @@ export async function FeaturedProducts() {
               href={`/products/${product.slug}`}
               className="group block no-underline"
             >
-              <div className="relative aspect-square overflow-hidden bg-[#f4f4f4]">
+              <div className="relative aspect-square overflow-hidden bg-(--cds-layer-02)">
                 {image ? (
                   <Image
                     src={image}
@@ -35,10 +35,10 @@ export async function FeaturedProducts() {
                   />
                 ) : null}
               </div>
-              <h3 className="cds--type-productive-heading-03 mt-4 text-[#161616] group-hover:underline">
+              <h3 className="cds--type-productive-heading-03 mt-4 text-(color:--cds-text-primary) group-hover:underline">
                 {product.name}
               </h3>
-              <p className="cds--type-body-02 text-[#525252]">
+              <p className="cds--type-body-02 text-(color:--cds-text-secondary)">
                 {formatPrice(product.price, product.currency)}
               </p>
             </Link>

@@ -11,21 +11,30 @@ export class ApiError extends Error {
   }
 }
 
+type ApiOptions = {
+  method?: "GET" | "POST";
+  headers?: Record<string, string>;
+  body?: unknown;
+};
+
 export async function apiFetch<T>(
   path: string,
-  headers: Record<string, string> = {},
+  { method = "GET", headers = {}, body }: ApiOptions = {},
 ): Promise<T> {
   const res = await fetch(`${env.SWAG_API_URL}${path}`, {
+    method,
     headers: {
       "x-vercel-protection-bypass": env.SWAG_API_BYPASS_TOKEN,
+      ...(body === undefined ? {} : { "content-type": "application/json" }),
       ...headers,
     },
+    body: body === undefined ? undefined : JSON.stringify(body),
   });
 
   if (!res.ok) {
     throw new ApiError(res.status, path);
   }
 
-  const body = (await res.json()) as { success: boolean; data: T };
-  return body.data;
+  const json = (await res.json()) as { success: boolean; data: T };
+  return json.data;
 }

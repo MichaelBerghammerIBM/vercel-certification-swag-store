@@ -19,12 +19,12 @@ export type Product = z.infer<typeof productSchema>;
 
 // Catalog data changes rarely and is shared by all users, so cache it (see the
 // "products" profile in next.config.ts) and tag it for on-demand invalidation.
-export async function getProducts(limit: number): Promise<Product[]> {
+export async function getFeaturedProducts(limit: number): Promise<Product[]> {
   "use cache";
   cacheLife("products");
   cacheTag("products");
 
-  const data = await apiFetch<unknown>(`/products?limit=${limit}`);
+  const data = await apiFetch<unknown>(`/products?featured=true&limit=${limit}`);
   return z.array(productSchema).parse(data);
 }
 
