@@ -36,16 +36,26 @@ export async function PromoBanner() {
   );
 }
 
-// Positioned absolutely in the space .app-main reserves (see .promo-banner), and fades in.
-function BannerShell({ children }: { children: React.ReactNode }) {
+// Positioned absolutely in the space .app-main reserves (see .promo-banner), The background matches the fallback strip, only the content fades in.
+function BannerShell({ children }: { children?: React.ReactNode }) {
   return (
     <section
       aria-label="Promotion"
-      className="promo-banner h-(--banner-height) overflow-hidden bg-(--cds-layer-accent-01) text-(color:--cds-text-primary) border-b border-(color:--cds-border-subtle)"
+      className="promo-banner absolute inset-x-0 top-(--header-height) h-(--banner-height) overflow-hidden bg-(--cds-layer-accent-01) text-(color:--cds-text-primary) border-b border-(color:--cds-border-subtle)"
     >
-      <div className="mx-auto flex h-full max-w-396 items-center gap-x-4 px-8">
+      <div className="promo-banner-content mx-auto flex h-full max-w-396 items-center gap-x-4 px-8">
         {children}
       </div>
     </section>
+  );
+}
+
+// Same box as the banner, so the reserved space is already filled while the promo streams in.
+export function PromoBannerFallback() {
+  return (
+    <section
+      aria-hidden="true"
+      className="absolute inset-x-0 top-(--header-height) h-(--banner-height) bg-(--cds-layer-accent-01) border-b border-(color:--cds-border-subtle)"
+    />
   );
 }

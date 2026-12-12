@@ -1,6 +1,6 @@
 import "server-only";
 
-import { cacheLife, cacheTag } from "next/cache";
+import { connection } from "next/server";
 import { z } from "zod";
 
 import { apiFetch } from "@/lib/api/client";
@@ -16,11 +16,9 @@ const promotionSchema = z.object({
 
 export type Promotion = z.infer<typeof promotionSchema>;
 
-// Shared by all users, so cache it and tag it for on-demand invalidation.
+// Deliberately dynamic: the API picks the active promo per call, so this is fetched on
+// every request (inside <Suspense>) and never becomes part of the static shell.
 export async function getPromotion(): Promise<Promotion> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("promotions");
-
+  await connection();
   return promotionSchema.parse(await apiFetch<unknown>("/promotions"));
 }

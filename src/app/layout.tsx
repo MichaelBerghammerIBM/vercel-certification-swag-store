@@ -4,7 +4,7 @@ import { Suspense } from "react";
 
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { PromoBanner } from "@/components/promo-banner";
+import { PromoBanner, PromoBannerFallback } from "@/components/promo-banner";
 import "./tailwind.css";
 import "./globals.scss";
 
@@ -50,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="app-body">
         <Header />
         <main id="main-content" className="app-main">
-          <Suspense fallback={null}>
+          <Suspense fallback={<PromoBannerFallback />}>
             <PromoBanner />
           </Suspense>
           {children}
