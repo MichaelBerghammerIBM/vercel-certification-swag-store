@@ -1,7 +1,6 @@
 "use client";
 
 import { Close, ShoppingCart } from "@carbon/icons-react";
-import { HeaderPanel } from "@carbon/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 // Toggle button and slide-in panel. The cart count and contents are server-rendered
@@ -47,8 +46,9 @@ export function CartOverlay({
         <ShoppingCart size={20} />
         {badge}
       </button>
-      <HeaderPanel expanded={open} className="cart-panel">
+      <div className="cart-panel" data-open={open} inert={!open}>
         <div
+          className="cart-panel-inner"
           id="cart-panel"
           role="region"
           aria-label="Cart"
@@ -70,7 +70,7 @@ export function CartOverlay({
           </div>
           {children}
         </div>
-      </HeaderPanel>
+      </div>
     </div>
   );
 }

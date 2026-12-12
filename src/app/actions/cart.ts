@@ -4,7 +4,7 @@ import { refresh } from "next/cache"
 import { cookies } from "next/headers"
 import { z } from "zod"
 
-import { addCartItem, createCart, getCart } from "@/lib/api/cart"
+import { addCartItem, createCart, getCart, removeCartItem, updateCartItem } from "@/lib/api/cart"
 import { ApiError } from "@/lib/api/client"
 import { getStock } from "@/lib/api/products"
 import { CART_COOKIE, getCartToken } from "@/lib/cart"
@@ -102,4 +102,56 @@ export async function addToCart(_prev: AddToCartState, formData: FormData): Prom
   refresh()
 
   return { status: "success", message: "Added to cart." }
+}
+
+export type CartActionResult = { ok: true } | { ok: false; message: string }
+
+const updateSchema = z.object({
+  productId: z.string().min(1),
+  quantity: z.number().int().min(1),
+})
+
+export async function updateCartQuantity(productId: string, quantity: number): Promise<CartActionResult> {
+  const parsed = updateSchema.safeParse({ productId, quantity })
+  const token = await getCartToken()
+
+  if (!parsed.success || !token) {
+    return { ok: false, message: "Could not update the cart." }
+  }
+
+  try {
+    // The cart API does not enforce stock on updates, so check it here.
+    const stock = await getStock(parsed.data.productId)
+
+    if (parsed.data.quantity > stock.stock) {
+      return { ok: false, message: `Only ${stock.stock} left in stock.` }
+    }
+
+    await updateCartItem(token, parsed.data.productId, parsed.data.quantity)
+  } catch {
+    return { ok: false, message: "Could not update the cart. Please try again." }
+  }
+
+  refresh()
+  return { ok: true }
+}
+
+export async function removeFromCart(productId: string): Promise<CartActionResult> {
+  const token = await getCartToken()
+
+  if (!productId || !token) {
+    return { ok: false, message: "Could not update the cart." }
+  }
+
+  try {
+    await removeCartItem(token, productId)
+  } catch (error) {
+    // Already gone counts as removed.
+    if (!(error instanceof ApiError && error.status === 404)) {
+      return { ok: false, message: "Could not remove the item. Please try again." }
+    }
+  }
+
+  refresh()
+  return { ok: true }
 }

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { CartItemControls } from "@/components/cart/cart-item-controls";
 import { getCurrentCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
 
@@ -46,8 +47,13 @@ export async function CartContents() {
                   {item.product.name}
                 </Link>
                 <p className="cds--type-body-01 text-(color:--cds-text-secondary)">
-                  Qty {item.quantity}
+                  {formatPrice(item.product.price, cart.currency)} each
                 </p>
+                <CartItemControls
+                  productId={item.productId}
+                  name={item.product.name}
+                  quantity={item.quantity}
+                />
               </div>
               <p className="cds--type-body-01 shrink-0 text-(color:--cds-text-primary)">
                 {formatPrice(item.lineTotal, cart.currency)}

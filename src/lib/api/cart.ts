@@ -12,6 +12,7 @@ const cartSchema = z.object({
       quantity: z.number(),
       lineTotal: z.number(), // cents
       product: z.object({
+        price: z.number(), // cents, per unit
         name: z.string(),
         slug: z.string(),
         images: z.array(z.string()),
@@ -48,6 +49,28 @@ export async function addCartItem(
     method: "POST",
     headers: { "x-cart-token": token },
     body: { productId, quantity },
+  });
+  return cartSchema.parse(data);
+}
+
+// The API addresses cart items by product id. It does not check stock here, callers must.
+export async function updateCartItem(
+  token: string,
+  productId: string,
+  quantity: number,
+): Promise<Cart> {
+  const data = await apiFetch<unknown>(`/cart/${encodeURIComponent(productId)}`, {
+    method: "PATCH",
+    headers: { "x-cart-token": token },
+    body: { quantity },
+  });
+  return cartSchema.parse(data);
+}
+
+export async function removeCartItem(token: string, productId: string): Promise<Cart> {
+  const data = await apiFetch<unknown>(`/cart/${encodeURIComponent(productId)}`, {
+    method: "DELETE",
+    headers: { "x-cart-token": token },
   });
   return cartSchema.parse(data);
 }

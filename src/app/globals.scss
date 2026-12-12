@@ -82,11 +82,45 @@ samp {
 }
 
 // Wider than Carbon default 16rem panel so product names fit.
-.cart-panel.cds--header-panel--expanded {
-  inline-size: min(24rem, 100vw);
-  overflow-y: auto;
-  background: var(--cds-background); // same surface as the header
+// Collapsible dropdown under the header. Animating grid rows 0fr -> 1fr reveals the panel
+// to its natural height without a fixed value.
+.cart-panel {
+  position: absolute;
+  inset-block-start: var(--header-height);
+  inset-inline-end: 0;
+  inline-size: min(26rem, 100vw);
+  display: grid;
+  grid-template-rows: 0fr;
+  background: var(--cds-background);
   border-inline-start: 1px solid var(--cds-border-subtle);
+  border-block-end: 1px solid var(--cds-border-subtle);
+  box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.15);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.5rem);
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.2, 0, 0.38, 0.9),
+    opacity 200ms ease,
+    transform 280ms cubic-bezier(0.2, 0, 0.38, 0.9),
+    visibility 0s linear 280ms; // stay visible until the close animation ends
+
+  &[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0s;
+  }
+}
+
+.cart-panel-inner {
+  min-block-size: 0;
+  max-block-size: calc(100vh - var(--header-height));
+  overflow-y: auto;
 }
 
 .cart-panel-header {
