@@ -1,7 +1,6 @@
-import Link from "next/link";
 
-import { Button, Column, Grid, Heading, Tile } from "@/components/ui/carbon";
-import { ArrowRight } from "@/components/ui/icons";
+import { Column, Grid, Heading, Tile } from "@/components/ui/carbon";
+import { Button } from "@/components/ui/button";
 
 export function HomeContent() {
   return (
@@ -14,7 +13,7 @@ export function HomeContent() {
           <p className="cds--type-body-02 mt-4 mb-6">
             Shirts, stickers and more for people who ship.
           </p>
-          <Button as={Link} href="/search" renderIcon={ArrowRight}>
+          <Button href="/search" icon="arrow-right">
             Browse all swag
           </Button>
         </Tile>

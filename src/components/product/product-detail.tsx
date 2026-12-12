@@ -1,13 +1,13 @@
 import {
   Breadcrumb,
   BreadcrumbItem,
-  Button,
   Column,
   Grid,
   Heading,
   SkeletonText,
 } from "@/components/ui/carbon";
-import { Image as ImageIcon, ShoppingCart } from "@/components/ui/icons";
+import { Button } from "@/components/ui/button";
+import { Image as ImageIcon } from "@/components/ui/icons";
 
 export function ProductDetail({ slug }: { slug: string }) {
   return (
@@ -33,7 +33,7 @@ export function ProductDetail({ slug }: { slug: string }) {
         <p className="cds--type-body-02 mt-4 mb-6">
           Product details will appear here.
         </p>
-        <Button type="button" renderIcon={ShoppingCart}>
+        <Button type="button" icon="cart">
           Add to cart
         </Button>
       </Column>

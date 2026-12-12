@@ -1,3 +1,3 @@
 "use client";
 
-export { ArrowRight, Image, ShoppingCart } from "@carbon/icons-react";
+export { Image } from "@carbon/icons-react";

@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
-import Link from "next/link";
 
-import { Column, Grid, Link as CarbonLink, Theme } from "@/components/ui/carbon";
+import { Column, Grid, Theme } from "@/components/ui/carbon";
+import { NextLink } from "@/components/ui/next-link";
 
 // Cached so new Date() doesn't make the root layout dynamic under Cache Components.
 async function getCurrentYear() {
@@ -29,14 +29,14 @@ export async function Footer() {
           <nav aria-label="Footer navigation">
             <ul>
               <li>
-                <CarbonLink as={Link} href="/">
+                <NextLink href="/">
                   Home
-                </CarbonLink>
+                </NextLink>
               </li>
               <li>
-                <CarbonLink as={Link} href="/search">
+                <NextLink href="/search">
                   Search
-                </CarbonLink>
+                </NextLink>
               </li>
             </ul>
           </nav>
