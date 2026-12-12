@@ -1,9 +1,10 @@
 "use client";
 
-import { Select, SelectItem } from "@carbon/react";
+import { Loading, Select, SelectItem } from "@carbon/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 
+import { useSearchPending, useSearchTransition } from "@/components/search/search-pending";
 import { Search } from "@/components/ui/carbon";
 import type { Category } from "@/lib/api/products";
 
@@ -24,6 +25,8 @@ type FormProps = {
 // link restores the same results. Submitting builds that URL from the form fields.
 function FiltersForm({ categories, query, category }: FormProps) {
   const router = useRouter();
+  const startTransition = useSearchTransition();
+  const pending = useSearchPending();
   const formRef = useRef<HTMLFormElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [value, setValue] = useState(query);
@@ -45,8 +48,10 @@ function FiltersForm({ categories, query, category }: FormProps) {
 
     const search = params.toString();
     const href = search ? `/search?${search}` : "/search";
-    if (replace) router.replace(href);
-    else router.push(href);
+    startTransition(() => {
+      if (replace) router.replace(href);
+      else router.push(href);
+    });
   }
 
   // Search as you type, but only from 3 characters. Emptying the field also searches,
@@ -79,7 +84,19 @@ function FiltersForm({ categories, query, category }: FormProps) {
         navigate(String(data.get("q") ?? ""), String(data.get("category") ?? ""));
       }}
     >
-      <div className="min-w-0 flex-1">
+      {/* The spinner replaces Carbon's magnifier icon while a search is loading. */}
+      <div
+        data-pending={pending}
+        className="relative min-w-0 flex-1 data-[pending=true]:[&_.cds--search-magnifier-icon]:invisible"
+      >
+        {pending ? (
+          <Loading
+            small
+            withOverlay={false}
+            description="Loading results"
+            className="pointer-events-none absolute start-4 top-1/2 z-10 -translate-y-1/2"
+          />
+        ) : null}
         <Search
           {...queryField}
           size="lg"

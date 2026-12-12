@@ -3,6 +3,7 @@ import { Suspense } from "react"
 import { z } from "zod"
 
 import { SearchFilters } from "@/components/search/search-filters"
+import { SearchPendingProvider, SearchResultsFrame } from "@/components/search/search-pending"
 import { SearchView, SearchViewSkeleton } from "@/components/search/search-view"
 import { Column, Grid, Heading } from "@/components/ui/carbon"
 import { type Category, listCategories, listProducts } from "@/lib/api/products"
@@ -31,7 +32,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
   const categories = await listCategories()
 
   return (
-    <>
+    <SearchPendingProvider>
       <Grid>
         <Column
           sm={4}
@@ -42,13 +43,15 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
           <SearchFilters categories={categories} />
         </Column>
       </Grid>
-      <Suspense fallback={<SearchViewSkeleton />}>
-        <SearchResults
-          searchParams={searchParams}
-          categories={categories}
-        />
-      </Suspense>
-    </>
+      <SearchResultsFrame skeleton={<SearchViewSkeleton />}>
+        <Suspense fallback={<SearchViewSkeleton />}>
+          <SearchResults
+            searchParams={searchParams}
+            categories={categories}
+          />
+        </Suspense>
+      </SearchResultsFrame>
+    </SearchPendingProvider>
   )
 }
 
